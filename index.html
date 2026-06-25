@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kaprincess ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+
+body{
+background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+overflow-x:hidden;
+color:white;
+text-align:center;
+min-height:100vh;
+}
+
+h1{
+text-shadow:0 0 10px white,0 0 20px white,0 0 30px pink;
+}
+
+#landing{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+#giftBtn{
+padding:18px 40px;
+font-size:1.3rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:white;
+color:#ff4d6d;
+font-weight:bold;
+box-shadow:0 0 25px rgba(255,255,255,.9);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.08);}
+}
+
+#main{
+display:none;
+padding:40px 20px;
+}
+
+#message{
+max-width:700px;
+margin:auto;
+font-size:1.2rem;
+line-height:1.8;
+min-height:200px;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:30px;
+}
+
+.gallery img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:20px;
+border:4px solid white;
+opacity:0;
+transform:translateY(120px) rotate(-20deg) scale(.4);
+transition:all 2s ease;
+box-shadow:0 0 30px rgba(255,255,255,.9);
+}
+
+.gallery img.show{
+opacity:1;
+transform:translateY(0) rotate(0deg) scale(1);
+}
+
+.final{
+font-size:2rem;
+margin-top:40px;
+font-weight:bold;
+opacity:0;
+transition:2s;
+}
+
+.final.show{
+opacity:1;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:float linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);opacity:1;}
+to{transform:translateY(-120px);opacity:0;}
+}
+
+.confetti{
+position:fixed;
+font-size:24px;
+animation:fall 4s linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+from{transform:translateY(-50px);}
+to{transform:translateY(100vh);}
+}
+</style>
+</head>
+<body>
+
+<div id="landing">
+<h1>❤️ A Birthday Surprise For Kaprincess ❤️</h1>
+<br>
+<button id="giftBtn" onclick="startSurprise()">🎁 Open Me 🎁</button>
+</div>
+
+<div id="main">
+<h1>🎂 Happy Birthday Kaprincess 🎂</h1>
+<br>
+
+<div id="message"></div>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+</div>
+
+<div class="final" id="finalText">
+❤️ I Love You Kaprincess ❤️
+</div>
+
+</div>
+
+<script>
+
+for(let i=0;i<150;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(5+Math.random()*6)+"s";
+document.body.appendChild(h);
+}
+
+const text =
+"Happy birthday my sweet princess ❤️\n\n" +
+"I love you so so much 🥹🥹 Sasa unaendelea kuwa mkubwa tuh eeh 19 goddam sexxy gal🙈😝😂\n\n" +
+"Thank you for every smile, laugh and moment we've shared. You make my days happier.\n\n" +
+"Happy birthday and many more to come baby 🫶🏼🫶🏼\n\n" +
+"Maybe next birthday you'll get to blow my candle 🤭🤭🍆 and I'll eat your cake 🍑😝😝\n\n" +
+"Never forget how appreciated you are.\n\n" +
+"I love you my Kaprincess 🤭❤️";
+
+function startSurprise(){
+
+let music = new Audio("music.mp3");
+music.loop = true;
+music.volume = 0.7;
+music.play();
+
+document.getElementById("landing").style.display="none";
+document.getElementById("main").style.display="block";
+
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("message").innerHTML +=
+text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+typeWriter();
+
+let photos=document.querySelectorAll(".gallery img");
+
+photos.forEach((img,index)=>{
+setTimeout(()=>{
+img.classList.add("show");
+},2500 + (index*1200));
+});
+
+setTimeout(()=>{
+document.getElementById("finalText").classList.add("show");
+launchConfetti();
+},9000);
+}
+
+function launchConfetti(){
+for(let i=0;i<250;i++){
+let c=document.createElement("div");
+c.className="confetti";
+
+const emojis=["🎉","🎊","✨","💖","❤️"];
+c.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+c.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{c.remove();},4000);
+}
+}
+</script>
+</body>
+</html>
